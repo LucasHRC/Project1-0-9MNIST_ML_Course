@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MNIST ONNX • WebGPU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.webgpu.min.js"></script>
+  <script defer type="module" src="./app.js"></script>
+  <style>
+    canvas { touch-action: none; cursor: crosshair; }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 flex items-center justify-center p-4">
+  <main class="w-full max-w-md space-y-4">
+    <h1 class="text-xl font-semibold text-center">Reconnaissance de chiffres (MNIST)</h1>
+    <p id="currentModel" class="text-xs text-center text-gray-500">Aucun modèle chargé</p>
+    
+    <!-- Contrôles chargement -->
+    <div class="flex gap-2 items-center">
+      <select id="modelSelect" class="flex-1 rounded border border-gray-300 p-2 bg-white text-sm">
+        <option value="./models/mlp.onnx" selected>MLP (784 → 128 → 10)</option>
+        <option value="./models/cnn.onnx">CNN (Conv2d + MaxPool)</option>
+        <option value="./models/mlp_config1.onnx">MLP Config 1</option>
+        <option value="./models/mlp_config2.onnx">MLP Config 2</option>
+        <option value="./models/mlp_config3.onnx">MLP Config 3</option>
+        <option value="./models/cnn_config1.onnx">CNN Config 1</option>
+        <option value="./models/cnn_config2.onnx">CNN Config 2</option>
+        <option value="./models/cnn_config3.onnx">CNN Config 3</option>
+      </select>
+      <select id="epSelect" class="rounded border border-gray-300 p-2 bg-white text-sm">
+        <option value="webgpu" selected>webgpu</option>
+      </select>
+      <button id="loadBtn" class="rounded bg-blue-600 text-white px-4 py-2 hover:bg-blue-700 text-sm font-medium">
+        Charger
+      </button>
+    </div>
+    
+    <!-- Statut -->
+    <p id="status" class="text-xs text-gray-600 text-center">EP: — | Chargement: —</p>
+    <p id="msg" class="text-xs text-amber-600 text-center"></p>
+    
+    <!-- Outils dessin -->
+    <div class="flex gap-2 justify-center">
+      <button id="crayonBtn" class="rounded border-2 border-blue-500 bg-blue-50 px-3 py-1 text-sm font-medium">
+        Crayon
+      </button>
+      <button id="gommeBtn" class="rounded border-2 border-transparent px-3 py-1 text-sm font-medium hover:bg-gray-100">
+        Gomme
+      </button>
+      <button id="clearBtn" class="rounded border border-gray-300 px-3 py-1 text-sm font-medium hover:bg-gray-100">
+        Clear
+      </button>
+    </div>
+    
+    <!-- Canvas -->
+    <canvas id="draw" width="280" height="280" class="mx-auto rounded bg-black shadow-lg"></canvas>
+    
+    <!-- Résultat -->
+    <p id="result" class="text-center text-lg font-semibold">Je pense : — (—%)</p>
+    
+    <!-- Barres probabilités -->
+    <div id="bars" class="space-y-1"></div>
+  </main>
+</body>
+</html>
