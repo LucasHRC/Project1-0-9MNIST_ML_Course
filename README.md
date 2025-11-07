@@ -4,7 +4,8 @@ Ce projet implémente deux types de réseaux de neurones pour reconnaître des c
 
 ## Vue d'ensemble
 
-Ce projet utilise **Tinygrad** pour l'entraînement des modèles et **WebGPU** via ONNX Runtime pour l'exécution dans le navigateur. Le workflow complet va de l'entraînement Python jusqu'à une application web interactive.
+Ce projet utilise **Tinygrad** pour l'entraînement des modèles et **WebGPU** via ONNX Runtime pour l'exécution dans le navigateur (Je pensais me souvenir que vous aviez conseillés d'utiliser ca pour la compatibilité avec webgpu). Le workflow complet va de l'entraînement Python jusqu'à une application web interactive.
+
 
 Le projet se compose de plusieurs étapes :
 1. **Entraînement** des modèles avec Tinygrad

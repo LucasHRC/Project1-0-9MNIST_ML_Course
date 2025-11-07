@@ -1,10 +1,8 @@
-# 📊 Rapport d'Évaluation des Modèles
-
-**Date d'évaluation** : 2025-11-07 19:00:14
+# Rapport d'Évaluation des Modèles
 
 ---
 
-## 📋 Résumé des Résultats
+## Résumé des Résultats
 
 | Modèle | Configuration | Accuracy |
 |--------|--------------|----------|
@@ -17,11 +15,11 @@
 
 ---
 
-## 🔍 Analyse MLP (Multi-Layer Perceptron)
+## Analyse MLP (Multi-Layer Perceptron)
 
 ### Meilleure Configuration : config2 avec 95.82%
 
-### Configuration 2 (LR=0.01, Batch=128) ⭐ Meilleure
+### Configuration 2 (LR=0.01, Batch=128) Meilleure
 
 **Résultat : 95.82%**
 
@@ -51,7 +49,7 @@ La meilleure configuration est **config2** avec 95.82%. Toutes les configuration
 
 ### Meilleure Configuration : config3 avec 98.14%
 
-### Configuration 3 (LR=0.001, Dropout=0.3) ⭐ Meilleure
+### Configuration 3 (LR=0.001, Dropout=0.3) Meilleure
 
 **Résultat : 98.14%**
 
@@ -77,7 +75,7 @@ La meilleure configuration est **config3** avec 98.14%. Toutes les configuration
 
 ---
 
-## 🎯 Conclusion Générale
+## Conclusion Générale
 
 - **Meilleur MLP** : 95.82%
 - **Meilleur CNN** : 98.14%
@@ -92,4 +90,3 @@ Le CNN est meilleur que le MLP car il comprend mieux la structure des images.
 
 ---
 
-*Rapport généré le 2025-11-07 19:00:14*
